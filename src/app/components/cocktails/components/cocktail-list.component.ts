@@ -1,28 +1,48 @@
-import { Component } from '@angular/core';
+import {Component, computed, input, output, signal} from '@angular/core';
+import {Cocktail} from '../../../shared/interfaces';
+import { FormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-cocktails-list',
-  imports: [],
+  imports: [FormsModule],
   template: `
     <h2 class="mb-20">Liste des cocktails</h2>
+    <input
+      [(ngModel)]="filter"
+      type="text"
+      class="mb-20 w-full"
+      placeholder="Chercher un cocktail"
+    />
     <ul class="mb-20">
-      <li class="active-item text-primary px-12 py-6">
-        <div>
-          <h3>Mojito</h3>
-        </div>
-      </li>
-      <li class="px-12 py-6">
-        <div>
-          <h3>Mojito</h3>
-        </div>
-      </li>
-      <li class="px-12 py-6">
-        <div>
-          <h3>Mojito</h3>
-        </div>
-      </li>
+      @for (cocktail of filteredCocktails(); track cocktail.name) {
+        @let active = cocktail.name === selectedCocktailName() ;
+        <li [class.active-item]="active"
+            [class.text-primary]="active"
+          (click)="selectCocktail.emit(cocktail.name)" class="my-2 px-12 py-6 radius">
+            <h3>{{ cocktail.name }}</h3>
+        </li>
+      }
+
+
     </ul>
     <button class="btn btn-primary">Ajouter un cocktail</button>
   `,
+  styles: `
+    li:hover {
+      cursor: pointer;
+      background-color: var(--light);
+      transition: all 0.4s;
+    }
+  `,
 })
-export class CocktailsListComponent {}
+export class CocktailsListComponent {
+  filter = signal('');
+  cocktails = input<Cocktail[]>();
+  filteredCocktails = computed(() =>
+    this.cocktails()?.filter(({ name }) =>
+      name.toLowerCase().includes(this.filter().toLowerCase())
+    )
+  );
+  selectedCocktailName = input.required();
+  selectCocktail = output<string>();
+}

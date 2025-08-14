@@ -1,19 +1,23 @@
 import { Component } from '@angular/core';
+import {HeaderMenuComponent} from './components/header-menu.component';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [HeaderMenuComponent],
   template: `
     <div class="flex-auto text-bold text-lg">Cocktails</div>
-    <ul>
+    <ul class="xs-hide flex flex-row gap-16">
       <li class="flex flex-row gap-16">
         <a href="#">Liste des cocktails</a>
         <a href="#">Panier</a>
       </li>
     </ul>
+    <app-header-menu class=" hide xs-show  " />
+
   `,
   styles: `
     :host {
+      position: relative;
       display: flex;
       align-items:center;
       background-color: var(--primary);

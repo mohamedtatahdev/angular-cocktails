@@ -38,3 +38,14 @@ body {
 .btn-primary:hover {
   background-color: var(--dark);
 }
+
+.radius {
+  border-radius: var(--radius);
+}
+
+input {
+  border: var(--border);
+  border-radius: 6px;
+  padding: 12px;
+}
+
